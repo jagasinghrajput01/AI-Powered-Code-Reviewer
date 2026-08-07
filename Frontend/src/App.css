@@ -1,0 +1,638 @@
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+body {
+  background: #020617;
+}
+
+
+/* ================================
+   MAIN LAYOUT
+================================ */
+
+main {
+  height: 100vh;
+  width: 100%;
+  padding: 1.5rem;
+
+  display: flex;
+  gap: 1rem;
+
+  background: #020617;
+  overflow: hidden;
+}
+
+
+/* ================================
+   PANELS
+================================ */
+
+main .left,
+main .right {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+
+  border-radius: 14px;
+  border: 1px solid #1e293b;
+}
+
+
+/* ================================
+   LEFT PANEL
+================================ */
+
+main .left {
+  background: #020617;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* ================================
+   CODE EDITOR
+================================ */
+
+.left .code {
+  flex: 1;
+  width: 100%;
+
+  overflow: auto;
+
+  background: #020617;
+
+  padding-bottom: 90px;
+}
+
+.left .code > div {
+  min-height: 100%;
+}
+
+.code textarea {
+  outline: none !important;
+}
+
+.code pre,
+.code pre code {
+  font-family: "Fira Code", Consolas, monospace !important;
+}
+
+
+/* Scrollbar */
+
+.code::-webkit-scrollbar,
+.right::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.code::-webkit-scrollbar-track,
+.right::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+.code::-webkit-scrollbar-thumb,
+.right::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.code::-webkit-scrollbar-thumb:hover,
+.right::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+
+/* ================================
+   LEFT ACTION BUTTONS
+================================ */
+
+.action-buttons {
+  position: absolute;
+
+  bottom: 20px;
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+
+  pointer-events: none;
+}
+
+.action-buttons button {
+  pointer-events: auto;
+}
+
+
+/* ================================
+   OPTIMIZE BUTTON
+================================ */
+
+.review {
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    #4f46e5,
+    #7c3aed
+  );
+
+  color: white;
+
+  padding: 11px 22px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-width: 160px;
+
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.review:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+}
+
+.review:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.review:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* ================================
+   CLEAR BUTTON
+================================ */
+
+.clear-button {
+  border: 1px solid #334155;
+
+  background: #0f172a;
+
+  color: #cbd5e1;
+
+  padding: 11px 20px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  border-radius: 10px;
+
+  transition: 0.2s ease;
+}
+
+.clear-button:hover:not(:disabled) {
+  background: #1e293b;
+  color: white;
+  border-color: #475569;
+}
+
+.clear-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ================================
+   RIGHT PANEL
+================================ */
+
+main .right {
+  position: relative;
+
+  background: #0f172a;
+
+  padding: 2rem;
+
+  overflow-y: auto;
+
+  color: #f8fafc;
+}
+
+
+/* ================================
+   RESULT ACTION BAR
+================================ */
+
+.result-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-bottom: 18px;
+}
+
+.copy-button {
+  border: 1px solid #334155;
+
+  background: #1e293b;
+
+  color: #e2e8f0;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.copy-button:hover {
+  background: #334155;
+  color: white;
+}
+
+
+/* ================================
+   EMPTY RESULT
+================================ */
+
+.empty-result {
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  color: #94a3b8;
+
+  padding: 40px;
+}
+
+.empty-result h2 {
+  color: #f8fafc;
+
+  font-size: 28px;
+
+  margin-bottom: 16px;
+}
+
+.empty-result p {
+  max-width: 500px;
+
+  line-height: 1.7;
+
+  margin-bottom: 8px;
+}
+
+.empty-result strong {
+  color: #a78bfa;
+}
+
+
+/* ================================
+   LOADING RESULT
+================================ */
+
+.loading-result {
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  color: #94a3b8;
+}
+
+.loading-result h2 {
+  margin-top: 18px;
+
+  color: #f8fafc;
+
+  font-size: 22px;
+}
+
+.loading-result p {
+  margin-top: 8px;
+
+  color: #94a3b8;
+}
+
+
+/* ================================
+   SMALL BUTTON SPINNER
+================================ */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  width: 15px;
+  height: 15px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+
+/* ================================
+   LARGE LOADER
+================================ */
+
+.large-loader {
+  width: 42px;
+  height: 42px;
+
+  border: 4px solid #334155;
+
+  border-top-color: #8b5cf6;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+
+/* ================================
+   MARKDOWN HEADINGS
+================================ */
+
+.md-h1 {
+  font-size: 1.8rem;
+
+  margin-top: 0;
+  margin-bottom: 1rem;
+
+  color: #f8fafc;
+
+  border-bottom: 1px solid #334155;
+
+  padding-bottom: 10px;
+}
+
+.md-h2 {
+  font-size: 1.35rem;
+
+  margin-top: 1.7rem;
+  margin-bottom: 0.8rem;
+
+  color: #f1f5f9;
+
+  border-bottom: 1px solid #1e293b;
+
+  padding-bottom: 7px;
+}
+
+
+/* ================================
+   MARKDOWN TEXT
+================================ */
+
+.md-p {
+  margin-bottom: 0.9rem;
+
+  line-height: 1.7;
+
+  color: #cbd5e1;
+}
+
+.md-li {
+  margin-left: 20px;
+
+  margin-bottom: 0.6rem;
+
+  line-height: 1.6;
+
+  color: #cbd5e1;
+}
+
+.right ul,
+.right ol {
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+
+/* ================================
+   MARKDOWN CODE
+================================ */
+
+.right pre {
+  background: #020617 !important;
+
+  padding: 1rem;
+
+  border-radius: 10px;
+
+  margin: 1rem 0;
+
+  overflow-x: auto;
+
+  border: 1px solid #1e293b;
+}
+
+.right pre code {
+  font-family: "Fira Code", Consolas, monospace;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  background: transparent !important;
+}
+
+.inline-code {
+  background: #020617;
+
+  padding: 3px 6px;
+
+  border-radius: 5px;
+
+  color: #22c55e;
+
+  font-family: "Fira Code", Consolas, monospace;
+}
+
+
+/* ================================
+   TABLES FROM AI
+================================ */
+
+.right table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  margin: 1rem 0;
+}
+
+.right th,
+.right td {
+  padding: 10px;
+
+  border: 1px solid #334155;
+
+  text-align: left;
+}
+
+.right th {
+  background: #1e293b;
+
+  color: white;
+}
+
+.right td {
+  color: #cbd5e1;
+}
+
+
+/* ================================
+   BLOCKQUOTES
+================================ */
+
+.right blockquote {
+  margin: 1rem 0;
+
+  padding: 12px 16px;
+
+  border-left: 4px solid #8b5cf6;
+
+  background: #111827;
+
+  color: #cbd5e1;
+
+  border-radius: 4px;
+}
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+  main {
+    height: auto;
+    min-height: 100vh;
+
+    flex-direction: column;
+
+    overflow: auto;
+
+    padding: 1rem;
+  }
+
+  main .left,
+  main .right {
+    width: 100%;
+    min-height: 600px;
+  }
+
+  main .left {
+    height: 600px;
+  }
+
+  main .right {
+    height: auto;
+  }
+
+}
+
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 500px) {
+
+  main {
+    padding: 10px;
+  }
+
+  main .right {
+    padding: 1.2rem;
+  }
+
+  .action-buttons {
+    gap: 8px;
+  }
+
+  .review {
+    min-width: auto;
+
+    padding: 10px 14px;
+
+    font-size: 13px;
+  }
+
+  .clear-button {
+    padding: 10px 14px;
+
+    font-size: 13px;
+  }
+
+  .md-h1 {
+    font-size: 1.5rem;
+  }
+
+  .empty-result h2 {
+    font-size: 23px;
+  }
+
+}
